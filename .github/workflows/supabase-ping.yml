@@ -1,10 +1,11 @@
 # Supabase pausiert Gratis-Projekte nach 7 Tagen ohne Nutzung (SPEC §12).
-# Dieser Workflow fragt einmal pro Woche die Datenbank an und hält das Projekt so wach.
+# Einmal pro Woche anfragen reichte nicht. Supabase nennt „ein paar Anfragen pro Tag“ als Richtwert,
+# deshalb fragt dieser Workflow die Datenbank täglich mehrmals an. Eine Garantie ist das nicht.
 name: Supabase wach halten
 
 on:
   schedule:
-    - cron: "17 6 * * 1" # montags 06:17 UTC
+    - cron: "17 6 * * *" # täglich 06:17 UTC
   workflow_dispatch:
 
 permissions:
@@ -24,7 +25,14 @@ jobs:
             exit 0
           fi
           # Ohne Login liefert RLS eine leere Liste – die Anfrage zählt trotzdem als Nutzung
-          curl --fail --silent --show-error \
-            -H "apikey: $SUPABASE_KEY" \
-            -H "Authorization: Bearer $SUPABASE_KEY" \
-            "$SUPABASE_URL/rest/v1/players?select=id&limit=1"
+          # Nur "players" ist ohne Login abfragbar (siehe Migration), daher mehrmals dieselbe Tabelle
+          # Scheitert eine Anfrage, bricht der Lauf ab und GitHub zeigt ihn als fehlgeschlagen an
+          for i in 1 2 3 4 5; do
+            echo "Anfrage $i von 5"
+            curl --fail --silent --show-error --max-time 30 \
+              -H "apikey: $SUPABASE_KEY" \
+              -H "Authorization: Bearer $SUPABASE_KEY" \
+              "$SUPABASE_URL/rest/v1/players?select=id&limit=1"
+            echo
+            sleep 10
+          done

@@ -1,7 +1,8 @@
 # SPEC – Spielebox der Foxy-Bande
 
-> **Version:** 1.1 · **Stand:** 21.11.2026 · **Grundlage:** PRD.md v1.2
+> **Version:** 1.2 · **Stand:** 28.12.2026 · **Grundlage:** PRD.md v1.2
 > **Änderungen in 1.1:** Ergänzungen aus der Umsetzung, jeweils mit „(1.1)“ markiert.
+> **Änderungen in 1.2:** Supabase-Ping täglich statt wöchentlich (§12), mit „(1.2)“ markiert.
 > Die PRD beschreibt das **Was und Warum**, diese SPEC das **Wie**. Bei Widersprüchen gilt die PRD; die SPEC wird dann angepasst.
 
 ---
@@ -328,7 +329,7 @@ foxy-spielebox/
 ├─ PRD.md · SPEC.md · README.md
 ├─ .env.example · .gitignore
 ├─ .github/workflows/deploy.yml     # Build + Veröffentlichung auf GitHub Pages
-├─ .github/workflows/supabase-ping.yml  # (1.1) wöchentlicher Ping (§12)
+├─ .github/workflows/supabase-ping.yml  # (1.2) täglicher Ping (§12)
 ├─ supabase/migrations/             # SQL für Tabellen und RLS (Phase 4)
 └─ src/
    ├─ main.tsx · App.tsx            # Einstieg, Router, BottomNav
@@ -365,7 +366,7 @@ foxy-spielebox/
 
 | Risiko | Gegenmaßnahme |
 |---|---|
-| Supabase pausiert Gratis-Projekte nach 7 Tagen ohne Nutzung | Wöchentlicher automatischer „Ping“ per GitHub Action (geplanter Workflow); alternativ manuelles Fortsetzen im Dashboard |
+| Supabase pausiert Gratis-Projekte nach 7 Tagen ohne Nutzung | (1.2) Täglicher automatischer „Ping“ mit fünf Datenbankabfragen per GitHub Action; der wöchentliche Ping reichte nicht. Keine Garantie: notfalls manuell im Dashboard fortsetzen. GitHub schaltet geplante Workflows nach 60 Tagen ohne Repository-Aktivität ab |
 | Keine automatischen Backups im Gratis-Tarif | Export-Funktion in S8: alle Daten als JSON-Datei herunterladen |
 | Daten der lokalen Phase gehen beim Umzug verloren | Einmalige Import-Funktion JSON → Supabase in Phase 4 |
 | Gleichzeitiges Eintragen auf zwei Geräten | Laut PRD-Annahme ausgeschlossen; „zuletzt gespeichert gewinnt“ |
