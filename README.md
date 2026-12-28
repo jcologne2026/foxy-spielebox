@@ -60,7 +60,7 @@ Diese Schritte macht der Admin einmalig im Browser. Echte Namen, Fotos und Schl�
 
 **Daten aus dem lokalen Modus übernehmen:** In dem Browser, in dem bisher eingetragen wurde, unter **Verwaltung → Backup → Exportieren** eine JSON-Datei speichern. Dann in der App mit Supabase als Admin anmelden und die Datei unter **Verwaltung → Backup → Importieren** einlesen. Fotos aus dem Browser werden dabei in den Foto-Speicher hochgeladen.
 
-**Projekt wach halten:** Supabase pausiert Gratis-Projekte nach 7 Tagen ohne Nutzung. Der Workflow [supabase-ping.yml](.github/workflows/supabase-ping.yml) fragt deshalb jeden Montag die Datenbank an. Er nutzt dieselben beiden Secrets.
+**Projekt wach halten:** Supabase pausiert Gratis-Projekte nach 7 Tagen ohne Nutzung. Der Workflow [supabase-ping.yml](.github/workflows/supabase-ping.yml) fragt deshalb täglich fünfmal die Datenbank an. Er nutzt dieselben beiden Secrets. Eine Garantie ist das nicht: Schlägt der Workflow fehl, im Supabase-Dashboard nachsehen und das Projekt mit *Resume project* fortsetzen. GitHub schaltet geplante Workflows in öffentlichen Repositorys nach 60 Tagen ohne Aktivität ab; dann im Tab *Actions* wieder einschalten.
 
 ## Ein neues Spiel hinzufügen
 
